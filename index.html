@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>Vijja Setiadi – Portofolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9f0fd;--surface:#f8faff;--ink:#0f1f3d;--muted:#4a5c7d;--line:#c9d8f2;--accent:#1d4fe0;--accent-ink:#fff;--gold:#b97a00;--gold-bg:#fff3d6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09142b;--surface:#102042;--ink:#e6eeff;--muted:#9db0d3;--line:#223a68;--accent:#6c9aff;--accent-ink:#0e1620;--gold:#f1b94a;--gold-bg:#2b2412;color-scheme:dark}}
+@media not all{:root:not([data-theme="light"]){--bg:#09142b;--surface:#102042;--ink:#e6eeff;--muted:#9db0d3;--line:#223a68;--accent:#6c9aff;--accent-ink:#0e1620;--gold:#f1b94a;--gold-bg:#2b2412;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#09142b;--surface:#102042;--ink:#e6eeff;--muted:#9db0d3;--line:#223a68;--accent:#6c9aff;--accent-ink:#0e1620;--gold:#f1b94a;--gold-bg:#2b2412;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*:before,*:after{box-sizing:inherit}
@@ -317,7 +318,7 @@ tabs.addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(b)
 var exts=["JPG","jpg","jpeg","JPEG","png","PNG","webp"];
 function fill(){document.querySelectorAll(".slot").forEach(function(s){
  s.innerHTML='<span class="ph" aria-hidden="true">'+(s.dataset.ic||"\ud83d\uddbc\ufe0f")+'</span>';
- (function t(i){if(i>=exts.length)return;var im=new Image();im.alt=s.dataset.alt||"";im.loading="lazy";
+ (function t(i){if(i>=exts.length)return;var im=new Image();im.alt=s.dataset.alt||"";
   im.onload=function(){s.innerHTML="";s.appendChild(im)};im.onerror=function(){t(i+1)};
   im.src="images/"+s.dataset.k+"."+exts[i]})(0)})}
 window.fill=fill;
