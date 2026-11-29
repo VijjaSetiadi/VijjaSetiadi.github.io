@@ -156,6 +156,26 @@ section h2:before{counter-increment:s;content:"0" counter(s);display:block;font:
 @media(hover:none){.gal figcaption{opacity:1;transform:none}}
 @media(max-width:760px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;gap:10px}.band{padding:52px 0 36px}.tl:before,.tl:after{left:-10px}}
 @media(prefers-reduced-motion:reduce){#cur,#net{display:none}.tl:after{box-shadow:none}}
+.hero{padding-left:20px;padding-right:20px}
+#mt{display:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;width:46px;height:46px;align-items:center;justify-content:center;cursor:pointer;flex:none}
+#mt i,#mt i:before,#mt i:after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,top .25s,background .25s;position:relative}
+#mt i:before,#mt i:after{content:"";position:absolute;left:0}#mt i:before{top:-6px}#mt i:after{top:6px}
+.wrap.open #mt i{background:transparent}.wrap.open #mt i:before{top:0;transform:rotate(45deg)}.wrap.open #mt i:after{top:0;transform:rotate(-45deg)}
+.btn,.tl h3{overflow-wrap:anywhere}
+a,button{-webkit-tap-highlight-color:transparent}button,.btn,.tab{touch-action:manipulation}
+@media(max-width:760px){
+.hero{padding-left:16px;padding-right:16px}
+html{scroll-padding-top:76px}
+nav .wrap{flex-wrap:wrap;height:auto;min-height:60px;overflow:visible;white-space:normal;align-content:center;padding-top:7px;padding-bottom:7px}
+#mt{display:inline-flex}
+nav .wrap>a{display:none}
+nav .wrap.open>a{display:block;flex:1 1 calc(50% - 4px);text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 10px;color:var(--ink)}
+nav .wrap.open>a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.band:before{left:-16px;right:-16px;width:auto;transform:none}
+.card{padding:18px;border-radius:20px}
+.hero .card{-webkit-backdrop-filter:none;backdrop-filter:none}
+body::before{animation:none;inset:0}
+.btn{min-height:48px}}
 @media(max-width:760px){.tl li{grid-template-columns:1fr}.tl li .slot{grid-column:1;grid-row:auto;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.hero>*{animation:none}.card,.btn{transition:none}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}}
@@ -164,7 +184,7 @@ section h2:before{counter-increment:s;content:"0" counter(s);display:block;font:
 </head>
 <body>
 <div id="bar"></div>
-<nav><div class="wrap"><b>VS</b><a href="#tentang">Tentang</a><a href="#pengalaman">Pengalaman</a><a href="#galeri">Galeri</a><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#pencapaian">Pencapaian</a><a href="#kontak">Kontak</a></div></nav>
+<nav><div class="wrap"><b>VS</b><button id="mt" type="button" aria-label="Buka menu" aria-expanded="false"><i></i></button><a href="#tentang">Tentang</a><a href="#pengalaman">Pengalaman</a><a href="#galeri">Galeri</a><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#pencapaian">Pencapaian</a><a href="#kontak">Kontak</a></div></nav>
 
 <header class="wrap hero">
   <div>
@@ -333,8 +353,8 @@ addEventListener("scroll",tp,{passive:true});addEventListener("resize",tp);tp();
 if(!rm){var cv=document.createElement("canvas");cv.id="net";cv.setAttribute("aria-hidden","true");document.body.insertBefore(cv,document.body.firstChild);
  var c2=cv.getContext("2d"),W,H,P=[],mx=-999,my=-999,vis=true,dpr=Math.min(devicePixelRatio||1,2),col="36,87,214",fr=0;
  function rgb(){var h=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();if(/^#[0-9a-f]{6}$/i.test(h))col=parseInt(h.slice(1,3),16)+","+parseInt(h.slice(3,5),16)+","+parseInt(h.slice(5,7),16)}
- function size(){W=innerWidth;H=Math.min(innerHeight*1.05,900);cv.width=W*dpr;cv.height=H*dpr;c2.setTransform(dpr,0,0,dpr,0,0);P=[];var n=Math.round(W*H/(W<760?16000:19000));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1.2+Math.random()*1.5})}
- size();rgb();addEventListener("resize",size);
+ function size(){W=innerWidth;H=Math.min(innerHeight*1.05,900);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";c2.setTransform(dpr,0,0,dpr,0,0);P=[];var n=Math.round(W*H/(W<760?26000:19000));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1.2+Math.random()*1.5})}
+ size();rgb();var lw=innerWidth;addEventListener("resize",function(){if(innerWidth!==lw){lw=innerWidth;size()}});
  addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY+scrollY},{passive:true});
  addEventListener("scroll",function(){vis=scrollY<H},{passive:true});
  (function step(){if(vis&&!document.hidden){if(++fr%120===0)rgb();c2.clearRect(0,0,W,H);
@@ -345,6 +365,11 @@ if(!rm){var cv=document.createElement("canvas");cv.id="net";cv.setAttribute("ari
    if(d<150){c2.strokeStyle="rgba("+col+","+(1-d/150)*.5+")";c2.beginPath();c2.moveTo(p.x,p.y);c2.lineTo(mx,my);c2.stroke()}}}
   requestAnimationFrame(step)})()}
 })();
+(function(){var mt=document.getElementById("mt"),w=mt&&mt.parentNode;if(!w)return;
+function set(o){w.classList.toggle("open",o);mt.setAttribute("aria-expanded",o);mt.setAttribute("aria-label",o?"Tutup menu":"Buka menu")}
+mt.addEventListener("click",function(){set(!w.classList.contains("open"))});
+w.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+addEventListener("resize",function(){if(innerWidth>760)set(false)})})();
 draw();
 </script>
 </body>
