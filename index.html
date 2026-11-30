@@ -386,12 +386,13 @@ function draw(){
   if(window.reveal)reveal();
 }
 tabs.addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(b){cur=b.dataset.k;draw()}});
-var exts=["JPG","jpg","jpeg","JPEG","png","PNG","webp"];
+var exts=["jpg","JPG","jpeg","JPEG","png","PNG","webp"];
 function fill(){document.querySelectorAll(".slot").forEach(function(s){
- s.innerHTML="";
- (function t(i){if(i>=exts.length)return;var im=new Image();im.alt=s.dataset.alt||"";
-  im.onload=function(){s.innerHTML="";s.appendChild(im)};im.onerror=function(){t(i+1)};
-  im.src="images/"+s.dataset.k+"."+exts[i]})(0)})}
+ s.innerHTML="";var i=0,im=new Image(),b="images/"+s.dataset.k+".";
+ im.alt=s.dataset.alt||"";im.decoding="async";im.loading="lazy";im.style.visibility="hidden";
+ im.onload=function(){im.style.visibility=""};
+ im.onerror=function(){i++;if(i<exts.length)im.src=b+exts[i];else im.remove()};
+ s.appendChild(im);im.src=b+exts[0]})}
 window.fill=fill;
 (function(){
 var bar=document.getElementById("bar");
