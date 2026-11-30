@@ -265,6 +265,11 @@ footer .wrap{border-radius:22px}
 @media(prefers-reduced-motion:reduce){.hero>*{animation:none}.card,.btn{transition:none}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== PERBAIKAN FOTO ===== */
+.slot.cv{clip-path:none!important;transition:none}
+.slot{position:relative}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -387,12 +392,22 @@ function draw(){
 }
 tabs.addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(b){cur=b.dataset.k;draw()}});
 var exts=["jpg","JPG","jpeg","JPEG","png","PNG","webp"];
+/* PERBAIKAN: tanpa lazy, tanpa visibility:hidden; gambar dipasang hanya setelah berhasil dimuat */
 function fill(){document.querySelectorAll(".slot").forEach(function(s){
- s.innerHTML="";var i=0,im=new Image(),b="images/"+s.dataset.k+".";
- im.alt=s.dataset.alt||"";im.decoding="async";im.loading="lazy";im.style.visibility="hidden";
- im.onload=function(){im.style.visibility=""};
- im.onerror=function(){i++;if(i<exts.length)im.src=b+exts[i];else im.remove()};
- s.appendChild(im);im.src=b+exts[0]})}
+ var k=s.dataset.k,i=0;
+ (function t(){
+  if(i>=exts.length)return;
+  var im=new Image();
+  im.alt=s.dataset.alt||"";
+  im.decoding="async";
+  im.onload=function(){
+   s.querySelectorAll("img").forEach(function(x){x.remove()});
+   s.appendChild(im);
+  };
+  im.onerror=function(){i++;t()};
+  im.src="images/"+k+"."+exts[i];
+ })();
+})}
 window.fill=fill;
 (function(){
 var bar=document.getElementById("bar");
